@@ -24,6 +24,30 @@
           "value": "这是 OEIS A382597 中记录的乘积公式与末尾零的断言。\n\n反对角线上的元素是行号的一次式，奇数行与偶数行各有一种形式，由此得到乘积公式。被十整除性通过因子的奇偶性及模五的剩余类分析得到。"
         }
       },
+      "review": {
+        "boundary_cases": "$Q_0=1$, $Q_2=8$, $Q_4=3840$ (trailing zero), $Q_6=15814656$, and $n=8$ has antidiagonal entry 10.",
+        "correspondence": {
+          "conclusion": "$Q_n=\\prod_{i\\text{ odd}}((n-1)i+1)\\prod_{i\\text{ even}}((n+1)i-n)$, and $10\\mid Q_n$ iff $n$ is even and $n\\notin\\{0,2,6\\}$.",
+          "correspondence": "`antiProd n` = ∏_{i=1}^{n} M(n)_{i,n+1−i}, which is A382597's definition (empty product 1 at n=0). The first conjunct is the source's split product over odd and even i, so it is a genuine claim, not a definition. Every factor is positive, so `(10:ℤ) ∣ Q_n` is exactly 'has a trailing zero'. The right-hand side `n % 2 = 0 ∧ n ≠ 0 ∧ n ≠ 2 ∧ n ≠ 6` is the source's condition verbatim, for all n.",
+          "definitions": "A382597: $Q_n=\\prod_{i=1}^nM(n)_{i,n+1-i}$, the product of the main antidiagonal of $M(n)$, with $Q_0=1$ (empty product). Having a trailing zero means having last decimal digit 0, i.e. divisibility by 10.",
+          "hypotheses": "None.",
+          "reviewer": "site-review-TVc1vrJ2Dsv9EB45gaPa2Od82sE627acUIBVq_MPvOk",
+          "scope": "Original curated target direct-79749fe83241b9421ab1145d / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $Q_n=\\prod_{i=1}^nM(n)_{i,n+1-i}$ be the product of the main antidiagonal of the row-serpentine matrix $M(n)$ (with $Q_0=1$). Then $Q_n=\\prod_{1\\le i\\le n,\\ i\\text{ odd}}((n-1)i+1)\\prod_{1\\le i\\le n,\\ i\\text{ even}}((n+1)i-n)$, and $Q_n$ has a trailing zero (is divisible by $10$) if and only if $n$ is even and $n\\notin\\{0,2,6\\}$."
+        },
+        "dependencies": "The antidiagonal entry formula (anti); parity of the factors; residues mod 5.",
+        "domains": "$n\\in\\mathbb N$, $Q_n\\in\\mathbb Z$.",
+        "evidence": {
+          "audit_sha256": "afd9df874b9cb713c2827f412da4269502dcc97edb9669f9d3c8432c075a30dc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2349d5323093ab7bf6138a71fd479281de993883297fc7cf94831d8229bd4645"
+        },
+        "nonvacuity": "Both directions occur: $Q_4=3840$ has a trailing zero and $Q_2=8$ does not. The checker covers 101 cases.",
+        "preparer": "site-publication-79802bb94fd7ff1521b0f39bbdeb2077c2b810bc",
+        "reviewer": "site-review-TVc1vrJ2Dsv9EB45gaPa2Od82sE627acUIBVq_MPvOk",
+        "source_sha256": "adce97e197986c663cf722f8bd45e4e387ea13160dc2377f69fe8f1f9934f214",
+        "target_digest": "b40cfe2f0f8ec38562855f356f8ba06d11eded41d86ef92a6cd6136ff8f71070"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "79802bb94fd7ff1521b0f39bbdeb2077c2b810bc",
         "sha256": "adce97e197986c663cf722f8bd45e4e387ea13160dc2377f69fe8f1f9934f214"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b40cfe2f0f8ec38562855f356f8ba06d11eded41d86ef92a6cd6136ff8f71070"
     }
   }
